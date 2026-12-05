@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Dashboard | MindBridge</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .view-answer-button {
+            border: 0;
+            border-radius: 8px;
+            padding: 9px 14px;
+            background: #7450cf;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .view-answer-button:hover {
+            background: #5d3bb3;
+        }
+
+        .answer-modal[hidden] {
+            display: none;
+        }
+
+        .answer-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(20, 17, 35, 0.65);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .answer-modal-content {
+            background: white;
+            width: 100%;
+            max-width: 760px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .answer-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .answer-modal-header h2 {
+            margin: 0 0 6px;
+        }
+
+        .modal-close {
+            border: 0;
+            background: #f0edf7;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .answer-item {
+            background: #f8f7fc;
+            border: 1px solid #ebe8f3;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .answer-item h3 {
+            margin: 0 0 9px;
+            font-size: 16px;
+        }
+
+        .answer-item p {
+            margin: 0;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .feedback-section {
+            margin-top: 24px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .feedback-section label {
+            display: block;
+            font-weight: 700;
+            margin: 16px 0 10px;
+        }
+
+        .feedback-section textarea,
+        .feedback-section select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .feedback-section textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .feedback-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .feedback-status {
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .answer-modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+<aside class="dashboard-sidebar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">M</span> MindBridge
+    </a>
+
+    <div class="sidebar-label">WORKSPACE</div>
+    <a class="side-link active" href="coach.html">▦ Dashboard</a>
+    <a class="side-link" href="#challenges">✦ My Challenges</a>
+    <a class="side-link" href="#create">＋ Create Challenge</a>
+    <a class="side-link" href="#submissions">◉ Submissions</a>
+
+    <div class="sidebar-bottom">
+        <div class="coach-profile">
+            <div class="profile-avatar">C</div>
+            <div>
+                <strong id="coach-name">Coach</strong>
+                <small>Coach account</small>
+            </div>
+        </div>
+        <button id="logout-button" class="logout-button">↪ Log out</button>
+    </div>
+</aside>
+
+<main class="dashboard-main">
+
+    <header class="dashboard-topbar">
+        <div>
+            <span class="dashboard-breadcrumb">Workspace / Coach</span>
+            <h1>Coach Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+            <span class="online-indicator">● Online</span>
+            <div class="profile-avatar">C</div>
+        </div>
+    </header>
+
+    <section class="dashboard-welcome">
+        <div>
+            <span class="eyebrow">YOUR COACHING SPACE</span>
+            <h2>Help someone think <span>better today.</span></h2>
+            <p>Create thoughtful challenges and help learners explore new perspectives.</p>
+        </div>
+        <a href="#create" class="btn btn-primary">＋ Create challenge</a>
+    </section>
+
+    <div id="dashboard-message" class="dashboard-message" role="status"></div>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Total challenges</span>
+            <strong id="total-challenges">0</strong>
+            <small>Created by you</small>
+        </article>
+
+        <article class="stat-card">
+            <span>Published challenges</span>
+            <strong id="published-challenges">0</strong>
+            <small>Available to learners</small>
+        </article>
+
+        <article class="stat-card">
+            <span>Learner submissions</span>
+            <strong id="total-submissions">0</strong>
+            <small>Responses received</small>
+        </article>
+
+        <article class="stat-card">
+            <span>Active challenges</span>
+            <strong id="active-challenges">0</strong>
+            <small>Currently published</small>
+        </article>
+    </section>
+
+    <section class="dashboard-section" id="create">
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="eyebrow">DESIGN AN EXERCISE</span>
+                <h2>Create a thinking challenge</h2>
+                <p>Give learners a problem that encourages deeper reasoning.</p>
+            </div>
+        </div>
+
+        <form id="challenge-form" class="challenge-form">
+            <div class="form-group">
+                <label for="challenge-title">Challenge title</label>
+                <input id="challenge-title" type="text" maxlength="100"
+                    placeholder="Example: Think beyond the obvious" required>
+            </div>
+
+            <div class="form-group">
+                <label for="challenge-description">Scenario / Description</label>
+                <textarea id="challenge-description" rows="3"
+                    placeholder="Describe a real-world situation for the learner..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="challenge-objective">Learning objective</label>
+                <input id="challenge-objective" type="text" maxlength="250"
+                    placeholder="Example: Identify assumptions and explore alternatives" required>
+            </div>
+
+            <h3 class="question-heading">Guided reflection questions</h3>
+
+            <div class="form-group">
+                <label for="question-one">Question 1 – Understand</label>
+                <input id="question-one" type="text"
+                    placeholder="What do you think is happening?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="question-two">Question 2 – Explore</label>
+                <input id="question-two" type="text"
+                    placeholder="What assumptions or alternatives can you identify?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="question-three">Question 3 – Reflect</label>
+                <input id="question-three" type="text"
+                    placeholder="What would you do and why?" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="create-button">
+                Publish challenge →
+            </button>
+        </form>
+    </section>
+
+    <section class="dashboard-section" id="challenges">
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="eyebrow">YOUR CONTENT</span>
+                <h2>My challenges</h2>
+                <p>Manage the thinking exercises you have created.</p>
+            </div>
+            <button class="btn btn-secondary" id="refresh-button">↻ Refresh</button>
+        </div>
+
+        <div id="challenge-list" class="challenge-list">
+            <p class="empty-state">Loading challenges...</p>
+        </div>
+    </section>
+
+    <section class="dashboard-section" id="submissions">
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="eyebrow">LEARNER ACTIVITY</span>
+                <h2>Recent submissions</h2>
+                <p>Read learner answers and provide thoughtful feedback.</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Challenge</th>
+                        <th>Learner</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="submission-list">
+                    <tr><td colspan="4">No submissions yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Learner answer and coach feedback popup -->
+    <div id="answer-modal" class="answer-modal" hidden>
+        <div class="answer-modal-content" role="dialog"
+             aria-modal="true" aria-labelledby="modal-challenge-title">
+
+            <div class="answer-modal-header">
+                <div>
+                    <span class="eyebrow">LEARNER SUBMISSION</span>
+                    <h2 id="modal-challenge-title">Challenge answers</h2>
+                    <p id="modal-learner-name"></p>
+                </div>
+                <button type="button" class="modal-close"
+                    id="close-answer-modal" aria-label="Close">×</button>
+            </div>
+
+            <div class="answer-item">
+                <h3>Question 1 – Understand</h3>
+                <p id="answer-one-display"></p>
+            </div>
+
+            <div class="answer-item">
+                <h3>Question 2 – Explore</h3>
+                <p id="answer-two-display"></p>
+            </div>
+
+            <div class="answer-item">
+                <h3>Question 3 – Reflect</h3>
+                <p id="answer-three-display"></p>
+            </div>
+
+            <form id="feedback-form" class="feedback-section">
+                <label for="coach-feedback">Your feedback to the learner</label>
+                <textarea id="coach-feedback"
+                    placeholder="Share what the learner did well and how they can improve..."
+                    required></textarea>
+
+                <label for="thinking-score">Thinking Score (1–5)</label>
+                <select id="thinking-score" required>
+                    <option value="">Select a score</option>
+                    <option value="1">1 - Needs significant improvement</option>
+                    <option value="2">2 - Beginning to develop</option>
+                    <option value="3">3 - Good understanding</option>
+                    <option value="4">4 - Strong reasoning</option>
+                    <option value="5">5 - Excellent critical thinking</option>
+                </select>
+
+                <div class="feedback-actions">
+                    <button type="submit" class="btn btn-primary"
+                        id="save-feedback-button">Save feedback and score</button>
+                    <span id="feedback-status" class="feedback-status"
+                        role="status"></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="dashboard-footer">
+        MindBridge · Think deeper. Grow smarter.
+    </footer>
+
+</main>
+
+<script type="module" src="js/coach.js"></script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBridge | Learner Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: #f8f7fc;
+            color: #29243a;
+        }
+
+        .learner-layout { min-height: 100vh; }
+
+        .learner-sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 245px;
+            background: white;
+            border-right: 1px solid #ebe7f2;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .learner-brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: #7050c8;
+        }
+
+        .learner-brand span { color: #302747; }
+
+        .learner-tagline {
+            font-size: 11px;
+            color: #9992a8;
+            margin-top: 5px;
+        }
+
+        .learner-nav-title {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #a29bae;
+            margin: 48px 0 15px 10px;
+            font-weight: 800;
+        }
+
+        .learner-nav a {
+            display: block;
+            padding: 13px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #797286;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .learner-nav a.active,
+        .learner-nav a:hover {
+            background: #f0ebff;
+            color: #7050c8;
+        }
+
+        .learner-sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #eeeaf3;
+            padding-top: 20px;
+        }
+
+        .learner-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .learner-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #eee8ff;
+            color: #7050c8;
+            font-weight: 800;
+        }
+
+        .learner-user strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .learner-user small {
+            color: #9992a8;
+            font-size: 10px;
+        }
+
+        .learner-logout {
+            width: 100%;
+            padding: 11px;
+            margin-top: 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #bd4141;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .learner-main {
+            margin-left: 245px;
+            padding: 35px 5%;
+            max-width: 1600px;
+        }
+
+        .learner-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .learner-topbar small {
+            color: #9992a8;
+            font-size: 11px;
+        }
+
+        .learner-topbar h1 {
+            font-size: 25px;
+            margin: 6px 0;
+        }
+
+        .learner-online {
+            color: #299d66;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .learner-welcome {
+            padding: 30px;
+            border-radius: 17px;
+            background: linear-gradient(110deg,#eee8ff,#f8f4ff);
+            margin-bottom: 25px;
+        }
+
+        .learner-welcome .eyebrow {
+            color: #7050c8;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+
+        .learner-welcome h2 {
+            font-size: 26px;
+            margin: 12px 0 8px;
+        }
+
+        .learner-welcome p {
+            color: #777084;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .learner-stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .learner-stat {
+            background: white;
+            border: 1px solid #ebe7f2;
+            padding: 20px;
+            border-radius: 13px;
+        }
+
+        .learner-stat small {
+            color: #9992a8;
+            font-size: 11px;
+        }
+
+        .learner-stat strong {
+            display: block;
+            font-size: 28px;
+            margin-top: 9px;
+        }
+
+        .learner-stat .stat-note {
+            display: block;
+            color: #9992a8;
+            font-size: 10px;
+            margin-top: 6px;
+        }
+
+        .learner-section {
+            background: white;
+            border: 1px solid #ebe7f2;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 24px;
+            scroll-margin-top: 20px;
+        }
+
+        .learner-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .learner-section-heading h2 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .learner-section-heading p {
+            color: #9992a8;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 16px;
+        }
+
+        .learner-challenge {
+            border: 1px solid #ebe7f2;
+            border-radius: 12px;
+            padding: 19px;
+        }
+
+        .learner-challenge h3 {
+            font-size: 15px;
+            margin: 14px 0 8px;
+        }
+
+        .learner-challenge p {
+            color: #777084;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .challenge-tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #f0ebff;
+            color: #7050c8;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .challenge-date {
+            display: block;
+            color: #9992a8;
+            font-size: 10px;
+            margin: 15px 0;
+        }
+
+        .learner-button {
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 16px;
+            background: #7050c8;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .learner-button:hover { background: #5940a4; }
+
+        .learner-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .secondary-button {
+            background: #f0ebff;
+            color: #7050c8;
+        }
+
+        .secondary-button:hover { background: #e5dcff; }
+
+        .learner-empty {
+            padding: 30px;
+            text-align: center;
+            color: #9992a8;
+            font-size: 12px;
+            border: 1px dashed #ddd6e9;
+            border-radius: 10px;
+        }
+
+        .learner-table-wrap { overflow-x: auto; }
+
+        .learner-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .learner-table th,
+        .learner-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eeeaf3;
+            font-size: 11px;
+        }
+
+        .learner-table th {
+            color: #9992a8;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+
+        .learner-status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eaf8ef;
+            color: #27804b;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .learner-message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .learner-message:not(:empty) { display: block; }
+
+        .learner-message.success {
+            background: #eaf8ef;
+            color: #27804b;
+        }
+
+        .learner-message.error {
+            background: #fff0f0;
+            color: #bd4141;
+        }
+
+        .learner-footer {
+            text-align: center;
+            color: #9992a8;
+            padding: 25px;
+            font-size: 11px;
+        }
+
+        .challenge-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #171321a8;
+            z-index: 100;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .challenge-modal.open {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .challenge-modal-content {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin: 35px auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header h2 { font-size: 20px; }
+
+        .modal-close {
+            border: 0;
+            background: #f0ebff;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .challenge-modal-content label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 20px 0 8px;
+        }
+
+        .challenge-modal-content textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5e0ed;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .challenge-modal-content textarea:focus {
+            outline: 2px solid #7050c8;
+            border-color: transparent;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        @media(max-width:800px) {
+            .learner-sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+            }
+
+            .learner-nav-title,
+            .learner-sidebar-bottom {
+                display: none;
+            }
+
+            .learner-nav a {
+                display: inline-block;
+                padding: 9px;
+                font-size: 10px;
+                margin-top: 10px;
+            }
+
+            .learner-main {
+                margin-left: 0;
+                padding: 22px 5%;
+            }
+        }
+
+        @media(max-width:550px) {
+            .learner-stats { grid-template-columns: 1fr; }
+            .challenge-grid { grid-template-columns: 1fr; }
+            .learner-section { padding: 17px; }
+            .learner-welcome { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="learner-layout">
+
+    <aside class="learner-sidebar">
+        <div>
+            <div class="learner-brand">Mind<span>Bridge</span></div>
+            <div class="learner-tagline">Think better. Grow together.</div>
+        </div>
+
+        <div class="learner-nav-title">LEARNING SPACE</div>
+
+        <nav class="learner-nav">
+            <a href="#overview" class="active">⌂ &nbsp; Dashboard</a>
+            <a href="#challenges">✧ &nbsp; My Challenges</a>
+            <a href="#submissions">▤ &nbsp; My Submissions</a>
+        </nav>
+
+        <div class="learner-sidebar-bottom">
+            <div class="learner-user">
+                <div class="learner-avatar" id="learner-avatar">L</div>
+                <div>
+                    <strong id="learner-name">Learner</strong>
+                    <small>Learning Member</small>
+                </div>
+            </div>
+            <button class="learner-logout" id="logout-button">Log out ↗</button>
+        </div>
+    </aside>
+
+    <main class="learner-main">
+
+        <header class="learner-topbar">
+            <div>
+                <small>WORKSPACE / LEARNER</small>
+                <h1>My Learning Dashboard</h1>
+            </div>
+            <span class="learner-online">● Connected</span>
+        </header>
+
+        <section class="learner-welcome" id="overview">
+            <div class="eyebrow">YOUR PERSONAL THINKING SPACE</div>
+            <h2>Welcome back, <span id="welcome-name">Learner</span>!</h2>
+            <p>
+                Every challenge is an opportunity to think differently.
+                Explore your challenges, reflect deeply, and develop better thinking habits.
+            </p>
+        </section>
+
+        <div id="learner-message" class="learner-message"></div>
+
+        <section class="learner-stats">
+            <div class="learner-stat">
+                <small>Available Challenges</small>
+                <strong id="available-count">0</strong>
+            </div>
+
+            <div class="learner-stat">
+                <small>Completed Challenges</small>
+                <strong id="completed-count">0</strong>
+            </div>
+
+            <div class="learner-stat">
+                <small>Average Thinking Score</small>
+                <strong id="progress-count">—</strong>
+                <span class="stat-note">Coach-assessed score out of 5</span>
+            </div>
+        </section>
+
+        <section class="learner-section" id="challenges">
+            <div class="learner-section-heading">
+                <div>
+                    <h2>Challenges for You</h2>
+                    <p>Explore the thinking exercises assigned by your coaches.</p>
+                </div>
+
+                <button class="learner-button secondary-button" id="refresh-button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="challenge-list" class="challenge-grid">
+                <div class="learner-empty">Loading challenges...</div>
+            </div>
+        </section>
+
+        <section class="learner-section" id="submissions">
+            <div class="learner-section-heading">
+                <div>
+                    <h2>My Submissions</h2>
+                    <p>Review your answers, coach feedback, and thinking scores.</p>
+                </div>
+            </div>
+
+            <div class="learner-table-wrap">
+                <table class="learner-table">
+                    <thead>
+                        <tr>
+                            <th>Challenge</th>
+                            <th>Submitted On</th>
+                            <th>Status</th>
+                            <th>My Response</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="submission-list">
+                        <tr>
+                            <td colspan="4" class="learner-empty">
+                                Loading submissions...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="learner-footer">
+            © 2026 MindBridge. Your journey to better thinking starts here.
+        </footer>
+
+    </main>
+</div>
+
+<div class="challenge-modal" id="challenge-modal">
+    <div class="challenge-modal-content">
+
+        <div class="modal-header">
+            <h2 id="modal-title">Thinking Challenge</h2>
+            <button class="modal-close" id="modal-close" type="button">✕</button>
+        </div>
+
+        <p id="modal-description"
+           style="font-size:12px;color:#777084;line-height:1.7"></p>
+
+        <p id="modal-objective"
+           style="font-size:12px;color:#7050c8;font-weight:700"></p>
+
+        <form id="challenge-response-form">
+
+            <label id="question-one-label" for="answer-one">Question 1</label>
+            <textarea id="answer-one" rows="3" required
+                placeholder="Write your thoughts..."></textarea>
+
+            <label id="question-two-label" for="answer-two">Question 2</label>
+            <textarea id="answer-two" rows="3" required
+                placeholder="Explain your thinking..."></textarea>
+
+            <label id="question-three-label" for="answer-three">Question 3</label>
+            <textarea id="answer-three" rows="3" required
+                placeholder="Reflect on what you learned..."></textarea>
+
+            <div class="modal-actions">
+                <button type="button"
+                    class="learner-button secondary-button"
+                    id="cancel-challenge">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                    class="learner-button"
+                    id="submit-challenge">
+                    Submit Answers →
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="module" src="js/learner.js"></script>
+</body>
+</html>

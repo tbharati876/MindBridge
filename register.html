@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | MindBridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+    <a href="index.html" class="auth-brand">
+        <span class="logo-icon">M</span>
+        MindBridge
+    </a>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-heading">
+                <div class="auth-symbol">✦</div>
+                <h1>Create your account</h1>
+                <p>Start your journey towards meaningful growth.</p>
+            </div>
+
+            <div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="full-name">Full name</label>
+                    <input type="text" id="full-name" placeholder="Enter your full name" required maxlength="80">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="At least 8 characters" minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Choose your role</label>
+                    <select id="role" required>
+                        <option value="learner">Learner – I want to improve my thinking</option>
+                        <option value="coach">Coach – I want to guide others</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit" id="register-button">
+                    Create my account →
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Log in</a>
+            </p>
+
+            <a href="index.html" class="back-home">← Back to home</a>
+        </div>
+
+        <p class="auth-footer">Think deeper. Grow smarter.</p>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MindBridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+    <a href="index.html" class="auth-brand">
+        <span class="logo-icon">M</span>
+        MindBridge
+    </a>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-heading">
+                <div class="auth-symbol">✦</div>
+                <h1>Welcome back</h1>
+                <p>Continue your journey towards better thinking.</p>
+            </div>
+
+            <div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit" id="login-button">
+                    Log in to MindBridge →
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create account</a>
+            </p>
+
+            <a href="index.html" class="back-home">← Back to home</a>
+        </div>
+
+        <p class="auth-footer">Think deeper. Grow smarter.</p>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>
