@@ -1,6 +1,15 @@
 
 # MindBridge – Coaching Without a Conversation
 
+## Deployed live project link:
+https://mindbridge-red.vercel.app/
+
+## MindBridge Video Demo
+https://drive.google.com/file/d/1bzjeZZtHgh7jp01tzWeEdDJh_KKWDz8P/view?usp=sharing
+
+## MindBridge Page Write up Document:
+https://drive.google.com/file/d/13moQoHxKxvFEa2CQrHOZmcdoGXcNz6r1/view?usp=sharing
+
 ## Project Overview
 MindBridge is a web-based coaching platform that connects coaches and learners without requiring direct conversations.
 
